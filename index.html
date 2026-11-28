@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LibraX | Library Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="header">
+        <div class="logo">📚 LibraX</div>
+
+        <nav class="navbar">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#books">Books</a>
+            <a href="#students">Students</a>
+            <a href="#transactions">Transactions</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="hero">
+            <div class="hero-content">
+                <p class="welcome-text">WELCOME TO LIBRAX</p>
+                <h1>Library Management System</h1>
+                <p>
+                    A simple and efficient platform to manage library
+                    books, students, book issues, returns and records.
+                </p>
+
+                <a href="#books" class="primary-btn">
+                    Explore Library
+                </a>
+            </div>
+        </section>
+
+        <!-- Dashboard Statistics -->
+        <section class="statistics">
+
+            <div class="stat-card">
+                <span>📚</span>
+                <h3>Total Books</h3>
+                <p id="totalBooks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <span>📖</span>
+                <h3>Available Books</h3>
+                <p id="availableBooks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <span>📤</span>
+                <h3>Issued Books</h3>
+                <p id="issuedBooks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <span>👩‍🎓</span>
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+        </section>
+
+        <!-- Books Section -->
+        <section id="books" class="section">
+
+            <div class="section-heading">
+                <span>LIBRARY COLLECTION</span>
+                <h2>📚 Book Management</h2>
+                <p>Add, search and manage books in the library.</p>
+            </div>
+
+            <!-- Add Book Form -->
+            <div class="form-box">
+                <h3>➕ Add New Book</h3>
+
+                <form id="bookForm">
+
+                    <div class="form-grid">
+
+                        <input
+                            type="text"
+                            id="newBookName"
+                            placeholder="Enter book name"
+                            required
+                        >
+
+                        <input
+                            type="text"
+                            id="newBookAuthor"
+                            placeholder="Enter author name"
+                            required
+                        >
+
+                        <input
+                            type="text"
+                            id="newBookCategory"
+                            placeholder="Enter category"
+                            required
+                        >
+
+                        <input
+                            type="number"
+                            id="newBookQuantity"
+                            placeholder="Enter quantity"
+                            min="1"
+                            value="1"
+                            required
+                        >
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Add Book
+                    </button>
+
+                    <p id="bookMessage" class="message"></p>
+
+                </form>
+            </div>
+
+            <!-- Search Books -->
+            <div class="search-box">
+                <input
+                    type="search"
+                    id="searchBook"
+                    placeholder="🔍 Search by book name, author or category..."
+                >
+            </div>
+
+            <!-- Book Table -->
+            <div class="table-container">
+
+                <table id="bookTable">
+
+                    <thead>
+                        <tr>
+                            <th>Book ID</th>
+                            <th>Book Name</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Total Copies</th>
+                            <th>Available Copies</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookTableBody">
+                        <!-- Book records will be added using JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="noBooksMessage" class="empty-message">
+                No books found.
+            </p>
+
+        </section>
+
+        <!-- Students Section -->
+        <section id="students" class="section">
+
+            <div class="section-heading">
+                <span>STUDENT RECORDS</span>
+                <h2>👩‍🎓 Student Management</h2>
+                <p>Register and manage library members.</p>
+            </div>
+
+            <!-- Add Student Form -->
+            <div class="form-box">
+
+                <h3>➕ Register New Student</h3>
+
+                <form id="studentForm">
+
+                    <div class="form-grid">
+
+                        <input
+                            type="text"
+                            id="newStudentId"
+                            placeholder="Enter student ID"
+                            required
+                        >
+
+                        <input
+                            type="text"
+                            id="newStudentName"
+                            placeholder="Enter student name"
+                            required
+                        >
+
+                        <input
+                            type="text"
+                            id="newStudentCourse"
+                            placeholder="Enter course"
+                            required
+                        >
+
+                        <input
+                            type="email"
+                            id="newStudentEmail"
+                            placeholder="Enter email address"
+                        >
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Register Student
+                    </button>
+
+                    <p id="studentMessage" class="message"></p>
+
+                </form>
+
+            </div>
+
+            <!-- Student Records -->
+            <div class="table-container">
+
+                <table id="studentTable">
+
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Course</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTableBody">
+                        <!-- Student records will be added using JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="noStudentsMessage" class="empty-message">
+                No students registered yet.
+            </p>
+
+        </section>
+
+        <!-- Transactions Section -->
+        <section id="transactions" class="section">
+
+            <div class="section-heading">
+                <span>LIBRARY ACTIVITIES</span>
+                <h2>📋 Issue and Return Management</h2>
+                <p>Manage book borrowing and returning activities.</p>
+            </div>
+
+            <!-- Issue / Return Form -->
+            <div class="form-box">
+
+                <h3>🔄 Issue / Return Book</h3>
+
+                <form id="transactionForm">
+
+                    <div class="form-grid">
+
+                        <div class="input-group">
+                            <label for="studentSelect">Select Student</label>
+                            <select id="studentSelect" required>
+                                <option value="">Choose student</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="bookSelect">Select Book</label>
+                            <select id="bookSelect" required>
+                                <option value="">Choose book</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="issueDate">Issue Date</label>
+                            <input
+                                type="date"
+                                id="issueDate"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="dueDate">Due Date</label>
+                            <input
+                                type="date"
+                                id="dueDate"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="issueButton"
+                        class="primary-btn"
+                    >
+                        Issue Book
+                    </button>
+
+                    <button
+                        type="button"
+                        id="returnButton"
+                        class="secondary-btn"
+                    >
+                        Return Book
+                    </button>
+
+                    <p id="transactionMessage" class="message"></p>
+
+                </form>
+
+            </div>
+
+            <!-- Active Issued Books -->
+            <div class="sub-heading">
+                <h3>📤 Currently Issued Books</h3>
+            </div>
+
+            <div class="table-container">
+
+                <table id="issuedTable">
+
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Student</th>
+                            <th>Book</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="issuedTableBody">
+                        <!-- Issued records will be added using JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Transaction History -->
+            <div class="sub-heading">
+                <h3>📜 Transaction History</h3>
+            </div>
+
+            <div class="table-container">
+
+                <table id="transactionTable">
+
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Student</th>
+                            <th>Book</th>
+                            <th>Action</th>
+                            <th>Date</th>
+                            <th>Fine (₹)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionTableBody">
+                        <!-- Transaction history will be added using JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about-section">
+
+            <div class="section-heading">
+                <span>ABOUT THE PROJECT</span>
+                <h2>📖 About LibraX</h2>
+            </div>
+
+            <p class="about-text">
+                LibraX is a Library Management System developed to
+                simplify and organize everyday library activities.
+                The system helps librarians maintain book records,
+                register students, issue and return books, track
+                transactions and calculate late-return fines.
+            </p>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <h3>📚 Book Management</h3>
+                    <p>Add, search and manage library books.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>👩‍🎓 Student Management</h3>
+                    <p>Register students and maintain their records.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🔄 Issue and Return</h3>
+                    <p>Maintain records of borrowed and returned books.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>💰 Fine Calculation</h3>
+                    <p>Calculate late-return fines at ₹5 per day.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>📊 Dashboard</h3>
+                    <p>View updated library statistics.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🔍 Quick Search</h3>
+                    <p>Find books quickly using the search feature.</p>
+                </div>
+
+            </div>
+
+            <div class="reset-box">
+                <button
+                    type="button"
+                    id="resetButton"
+                    class="danger-btn"
+                >
+                    Reset Demo Data
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <h3>📚 LibraX</h3>
+
+        <p>Library Management System</p>
+
+        <p>BSc IT Research Project | 2026</p>
+
+        <p>© 2026 LibraX. All Rights Reserved.</p>
+
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
